@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Byte Budget Treemap</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>JSON Byte Budget Treemap</h1>
+  <p class="sub">Paste or drop JSON. See where the bytes go, set a budget, and find the smallest set of keys to drop.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <label class="grow">
+        <span class="lbl">JSON payload</span>
+        <textarea id="input" spellcheck="false" placeholder='{"example": [1, 2, 3], "nested": {"a": "hello"}}'></textarea>
+      </label>
+    </div>
+    <div class="row controls">
+      <label class="file">
+        <span class="lbl">Load file</span>
+        <input type="file" id="file" accept=".json,application/json,text/plain">
+      </label>
+      <label>
+        <span class="lbl">Byte budget</span>
+        <input type="number" id="budget" min="0" step="1" value="1024">
+      </label>
+      <label>
+        <span class="lbl">Pretty indent</span>
+        <select id="indent">
+          <option value="2" selected>2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="0">compact</option>
+        </select>
+      </label>
+      <button id="analyze" type="button">Analyze</button>
+      <button id="export" type="button" class="ghost" disabled>Export CSV</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="panel" id="summaryPanel" hidden>
+    <h2>Summary</h2>
+    <div class="stats" id="stats"></div>
+    <div class="budgetbar" id="budgetbar" aria-hidden="true"><div class="fill" id="budgetfill"></div></div>
+    <p id="budgetnote" class="note"></p>
+  </section>
+
+  <section class="panel" id="treemapPanel" hidden>
+    <h2>Where the bytes go</h2>
+    <p class="note">Top-level keys, ranked by serialized byte size. Bar width is proportional to bytes.</p>
+    <div id="treemap" class="treemap"></div>
+  </section>
+
+  <section class="panel" id="leavesPanel" hidden>
+    <h2>Leaf paths</h2>
+    <p class="note">Every leaf path, ranked by serialized byte size.</p>
+    <div class="tablewrap">
+      <table id="leaves">
+        <thead><tr><th>#</th><th>Path</th><th class="num">Bytes</th><th class="num">%</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="dropPanel" hidden>
+    <h2>Smallest set of top-level keys to drop</h2>
+    <p id="dropnote" class="note"></p>
+    <ul id="droplist" class="droplist"></ul>
+  </section>
+
+  <section class="panel" id="gzipPanel" hidden>
+    <h2>Gzip estimate</h2>
+    <p id="gzipnote" class="note"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Runs fully offline. No data leaves this page.</span>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
